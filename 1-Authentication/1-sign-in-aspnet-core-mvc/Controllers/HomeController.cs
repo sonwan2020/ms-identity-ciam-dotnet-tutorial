@@ -1,7 +1,7 @@
-﻿using System.Diagnostics;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Authorization;
 using MsIdWebApp.Models;
+using System.Diagnostics;
 
 namespace MsIdWebApp.Controllers;
 
@@ -19,7 +19,6 @@ public class HomeController : Controller
     {
         return View();
     }
-
     public IActionResult Privacy()
     {
         return View();
