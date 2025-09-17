@@ -14,6 +14,16 @@
         border-bottom: 1px solid #ddd;
         border-top: 1px solid #ddd;
     }
+
+    .btn-primary {
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+
+    #userName-result {
+        margin-top: 10px;
+        font-weight: bold;
+    }
 </style>
 
 <div class="text-center">
@@ -22,6 +32,9 @@
     @if (@User.Identity is not null && @User.Identity.IsAuthenticated)
     {
         <p>You are signed in! Below are the claims in your ID token. For more information, visit: <a href="https://learn.microsoft.com/azure/active-directory/develop/id-tokens">Microsoft identity platform ID tokens</a></p>
+
+        <button id="getUserName" class="btn btn-primary">Get User Name</button>
+        <div id="userName-result"></div>
 
         <table>
             <tbody>
@@ -39,3 +52,20 @@
     <br />
     <p>Learn about <a href="https://learn.microsoft.com/azure/active-directory/develop/v2-overview">building web apps with Microsoft identity platform</a>.</p>
 </div>
+
+<script>
+    document.getElementById('getUserName').addEventListener('click', async function() {
+        try {
+            const response = await fetch('/Home/UserName');
+            if (response.ok) {
+                const userName = await response.text();
+                document.getElementById('userName-result').textContent = 'User Name: ' + userName;
+            } else {
+                document.getElementById('userName-result').textContent = 'Error fetching user name';
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            document.getElementById('userName-result').textContent = 'Error: ' + error.message;
+        }
+    });
+</script>

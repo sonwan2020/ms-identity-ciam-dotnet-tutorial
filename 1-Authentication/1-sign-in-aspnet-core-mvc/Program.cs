@@ -20,6 +20,9 @@ JwtSecurityTokenHandler.DefaultMapInboundClaims = false;
 builder.Services
     .AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
     .AddMicrosoftIdentityWebApp(builder.Configuration);
+    //.EnableTokenAcquisitionToCallDownstreamApi()
+    //.AddMicrosoftGraph(builder.Configuration.GetSection("DownstreamApi"))
+    //.AddInMemoryTokenCaches();
 
 builder.Services.AddControllersWithViews(options =>
 {
